@@ -32,8 +32,42 @@
     <main class="page">
       <section>
         <h1>Planejamento Alimentar</h1>
-        <p>Gere uma lista inteligente com base no seu perfil de consumo.</p>
-        <form id="plannerForm" class="planner-form" novalidate>
+        <p>Entre com sua conta Green Pantry para gerar seu plano inteligente.</p>
+
+        <div id="authArea" class="auth-wrap">
+          <div class="auth-tabs">
+            <button class="btn" type="button" id="showLogin">Login</button>
+            <button class="btn btn-secondary" type="button" id="showRegister">Cadastro</button>
+          </div>
+          <form id="loginForm" class="planner-form" novalidate>
+            <h3>Login</h3>
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" required />
+            <label for="loginSenha">Senha</label>
+            <input id="loginSenha" type="password" required />
+            <button type="submit" class="btn">Entrar</button>
+          </form>
+          <form id="registerForm" class="planner-form auth-hidden" novalidate>
+            <h3>Cadastro</h3>
+            <label for="registerPerfil">Perfil</label>
+            <select id="registerPerfil" required>
+              <option value="">Selecione</option>
+              <option value="pessoa">Pessoa Física</option>
+              <option value="empresa">Empresa</option>
+            </select>
+            <label for="registerEmail">Email</label>
+            <input id="registerEmail" type="email" required />
+            <label for="registerSenha">Senha</label>
+            <input id="registerSenha" type="password" required />
+            <button type="submit" class="btn">Criar conta</button>
+          </form>
+          <p id="authFeedback" class="feedback" aria-live="polite"></p>
+        </div>
+
+        <div id="plannerArea" class="auth-hidden">
+          <p id="welcomeUser"></p>
+          <button type="button" id="logoutBtn" class="btn btn-secondary">Sair</button>
+          <form id="plannerForm" class="planner-form" novalidate>
           <div class="grid-2">
             <label for="perfil">Perfil</label>
             <select id="perfil" name="perfil" required>
@@ -62,8 +96,9 @@
           <label for="estoque">Alimentos atuais (separados por vírgula)</label>
           <input id="estoque" name="estoque" type="text" placeholder="tomate, banana, arroz..." />
           <button type="submit" class="btn">Gerar lista inteligente</button>
-        </form>
-        <div id="plannerOutput" class="planner-output"></div>
+          </form>
+          <div id="plannerOutput" class="planner-output"></div>
+        </div>
       </section>
     </main>
     <script src="js/menu.js"></script>

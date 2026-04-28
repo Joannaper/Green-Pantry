@@ -3,6 +3,15 @@
     grid-template-columns: 1fr 1fr;
   }
 
+  .cards-5,
+  .impact-strip,
+  .hero-home,
+  .planner-preview,
+  .content-layout,
+  .article-grid {
+    grid-template-columns: 1fr;
+  }
+
   .chart-grid,
   .tips-grid,
   .grid-2 {

@@ -1,8 +1,114 @@
 (function () {
+  const authArea = document.getElementById("authArea");
+  const plannerArea = document.getElementById("plannerArea");
+  const authFeedback = document.getElementById("authFeedback");
+  const welcomeUser = document.getElementById("welcomeUser");
+  const showLogin = document.getElementById("showLogin");
+  const showRegister = document.getElementById("showRegister");
+  const loginForm = document.getElementById("loginForm");
+  const registerForm = document.getElementById("registerForm");
+  const logoutBtn = document.getElementById("logoutBtn");
   const plannerForm = document.getElementById("plannerForm");
   const plannerOutput = document.getElementById("plannerOutput");
 
-  if (!plannerForm || !plannerOutput) return;
+  if (!plannerForm || !plannerOutput || !authArea || !plannerArea) return;
+
+  function setAuthMessage(message, color) {
+    if (!authFeedback) return;
+    authFeedback.textContent = message;
+    authFeedback.style.color = color;
+  }
+
+  function showPlanner(user) {
+    authArea.classList.add("auth-hidden");
+    plannerArea.classList.remove("auth-hidden");
+    if (welcomeUser) {
+      welcomeUser.textContent =
+        "Olá, " + user.email + " (" + (user.perfil === "empresa" ? "Empresa" : "Pessoa Física") + ")";
+    }
+    const perfilField = document.getElementById("perfil");
+    if (perfilField) perfilField.value = user.perfil || "";
+  }
+
+  function showAuth() {
+    plannerArea.classList.add("auth-hidden");
+    authArea.classList.remove("auth-hidden");
+  }
+
+  function getUsers() {
+    return JSON.parse(localStorage.getItem("gp_users") || "[]");
+  }
+
+  function setUsers(users) {
+    localStorage.setItem("gp_users", JSON.stringify(users));
+  }
+
+  function setSession(user) {
+    localStorage.setItem("gp_session", JSON.stringify(user));
+  }
+
+  function getSession() {
+    return JSON.parse(localStorage.getItem("gp_session") || "null");
+  }
+
+  const currentUser = getSession();
+  if (currentUser) showPlanner(currentUser);
+
+  if (showLogin && showRegister && loginForm && registerForm) {
+    showLogin.addEventListener("click", function () {
+      loginForm.classList.remove("auth-hidden");
+      registerForm.classList.add("auth-hidden");
+    });
+    showRegister.addEventListener("click", function () {
+      registerForm.classList.remove("auth-hidden");
+      loginForm.classList.add("auth-hidden");
+    });
+  }
+
+  if (registerForm) {
+    registerForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const perfil = document.getElementById("registerPerfil").value;
+      const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+      const senha = document.getElementById("registerSenha").value;
+      if (!perfil || !email || !senha) return setAuthMessage("Preencha todos os campos do cadastro.", "#b91c1c");
+
+      const users = getUsers();
+      if (users.some(function (user) { return user.email === email; })) {
+        return setAuthMessage("Este email já está cadastrado.", "#b91c1c");
+      }
+
+      const newUser = { perfil: perfil, email: email, senha: senha };
+      users.push(newUser);
+      setUsers(users);
+      setSession(newUser);
+      setAuthMessage("Cadastro realizado com sucesso.", "#166534");
+      showPlanner(newUser);
+    });
+  }
+
+  if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const senha = document.getElementById("loginSenha").value;
+      const user = getUsers().find(function (item) {
+        return item.email === email && item.senha === senha;
+      });
+      if (!user) return setAuthMessage("Email ou senha inválidos.", "#b91c1c");
+      setSession(user);
+      setAuthMessage("Login realizado com sucesso.", "#166534");
+      showPlanner(user);
+    });
+  }
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", function () {
+      localStorage.removeItem("gp_session");
+      showAuth();
+      plannerOutput.innerHTML = "";
+    });
+  }
 
   const validadeBase = {
     tomate: 5,
