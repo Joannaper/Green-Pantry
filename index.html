@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="Pt-BR">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,20 +8,32 @@
     <title>Green Pantry</title>
   </head>
   <body>
-    <header>
-      <a href="logo" href="index.html"
-        title="Voltar para a página inicial">
-        <img
-          class="img-desktop"
-          src="img/logo_green_pantry.png"
-          alt="Logo de Dispensa e escrito Green Pantry"
-        />
-      </a>
-      <div class="navigation-menu">
-        <label for="menu">
-            <img src="" alt="">
-        </label>
+    <header class="navbar">
+      <div class="navbar-container">
+        <a href="#inicio" class="logo-link" title="Voltar para a página inicial">
+          <img
+            class="logo"
+            src="img/logo_green_pantry.png"
+            alt="Logo Green Pantry"
+          />
+        </a>
+
+        <nav aria-label="Navegação principal">
+          <ul class="nav-links">
+            <li><a href="inicio">Início</a></li>
+            <li><a href="receita">Receita</a></li>
+            <li><a href="sobre">Sobre</a></li>
+            <li><a href="contato">Contato</a></li>
+          </ul>
+        </nav>
       </div>
     </header>
+
+    <main>
+      <section id="Inicio"><h1>Início</h1></section>
+      <section id="Receita"><h1>Receita</h1></section>
+      <section id="Sobre"><h1>Sobre</h1></section>
+      <section id="Contato"><h1>Contato</h1></section>
+    </main>
   </body>
 </html>
