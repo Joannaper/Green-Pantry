@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Green Pantry | Receita</title>
+    <link rel="icon" href="favico-green-pantry.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-container">
+        <a href="index.html" class="logo-link" aria-label="Ir para início">
+          <img src="img/logo_green_pantry.png" alt="Logo Green Pantry" class="logo" />
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav id="mainNav" class="nav" aria-label="Navegação principal">
+          <ul class="nav-links">
+            <li><a href="index.html">Início</a></li>
+            <li><a class="active" href="receita.html">Receita</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <section>
+        <h1>Receitas</h1>
+        <p>Receitas práticas para aproveitar os ingredientes da sua despensa.</p>
+
+        <div class="cards">
+          <article class="card">
+            <h2>Salada Verde</h2>
+            <p>Folhas, tomate, pepino, azeite e limão.</p>
+          </article>
+
+          <article class="card">
+            <h2>Sopa de Legumes</h2>
+            <p>Batata, cenoura, abobrinha, alho e cebola.</p>
+          </article>
+
+          <article class="card">
+            <h2>Macarrão Leve</h2>
+            <p>Massa integral, molho caseiro e ervas frescas.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/menu.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
