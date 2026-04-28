@@ -3,37 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Green Pantry | Início</title>
     <link rel="icon" href="favico-green-pantry.png" />
     <link rel="stylesheet" href="css/style.css" />
-    <title>Green Pantry</title>
+    <link rel="stylesheet" href="css/responsive.css" />
   </head>
   <body>
     <header class="navbar">
       <div class="navbar-container">
-        <a href="#inicio" class="logo-link" title="Voltar para a página inicial">
-          <img
-            class="logo"
-            src="img/logo_green_pantry.png"
-            alt="Logo Green Pantry"
-          />
+        <a href="index.html" class="logo-link" aria-label="Ir para início">
+          <img src="img/logo_green_pantry.png" alt="Logo Green Pantry" class="logo" />
         </a>
 
-        <nav aria-label="Navegação principal">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav id="mainNav" class="nav" aria-label="Navegação principal">
           <ul class="nav-links">
-            <li><a href="inicio">Início</a></li>
-            <li><a href="receita">Receita</a></li>
-            <li><a href="sobre">Sobre</a></li>
-            <li><a href="contato">Contato</a></li>
+            <li><a class="active" href="index.html">Início</a></li>
+            <li><a href="receita.html">Receita</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
           </ul>
         </nav>
       </div>
     </header>
 
-    <main>
-      <section id="Inicio"><h1>Início</h1></section>
-      <section id="Receita"><h1>Receita</h1></section>
-      <section id="Sobre"><h1>Sobre</h1></section>
-      <section id="Contato"><h1>Contato</h1></section>
+    <main class="page">
+      <section class="hero">
+        <h1>Bem-vinda ao Green Pantry</h1>
+        <p>Organize sua despensa e descubra receitas de forma simples.</p>
+        <a class="btn" href="receita.html">Ver receitas</a>
+      </section>
     </main>
+
+    <script src="js/menu.js"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>
