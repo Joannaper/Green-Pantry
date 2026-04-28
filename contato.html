@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Green Pantry | Contato</title>
+    <link rel="icon" href="favico-green-pantry.png" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-container">
+        <a href="index.html" class="logo-link" aria-label="Ir para início">
+          <img src="img/logo_green_pantry.png" alt="Logo Green Pantry" class="logo" />
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav id="mainNav" class="nav" aria-label="Navegação principal">
+          <ul class="nav-links">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="receita.html">Receita</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a class="active" href="contato.html">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <section>
+        <h1>Contato</h1>
+        <p>Fale com a equipe Green Pantry.</p>
+
+        <form id="contactForm" class="form" novalidate>
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" required />
+
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" required />
+
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+
+          <button type="submit" class="btn">Enviar</button>
+          <p id="formFeedback" class="feedback" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="js/menu.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/form.js"></script>
+  </body>
+</html>
