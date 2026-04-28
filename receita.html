@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Green Pantry | Receita</title>
+    <title>Green Pantry | Receitas Sustentáveis</title>
     <link rel="icon" href="favico-green-pantry.png" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
@@ -22,8 +22,10 @@
         <nav id="mainNav" class="nav" aria-label="Navegação principal">
           <ul class="nav-links">
             <li><a href="index.html">Início</a></li>
-            <li><a class="active" href="receita.html">Receita</a></li>
-            <li><a href="sobre.html">Sobre</a></li>
+            <li><a class="active" href="receita.html">Receitas</a></li>
+            <li><a href="dicas-armazenamento.html">Dicas de Armazenamento</a></li>
+            <li><a href="iniciativas.html">Iniciativas</a></li>
+            <li><a href="planejamento-alimentar.html">Planejamento Alimentar</a></li>
             <li><a href="contato.html">Contato</a></li>
           </ul>
         </nav>
@@ -32,29 +34,38 @@
 
     <main class="page">
       <section>
-        <h1>Receitas</h1>
-        <p>Receitas práticas para aproveitar os ingredientes da sua despensa.</p>
+        <h1>Receitas Sustentáveis</h1>
+        <p>Busque receitas que reaproveitam partes de alimentos normalmente descartadas.</p>
+
+        <div class="search-row">
+          <input id="recipeSearch" type="text" placeholder="Ex.: casca de banana, talos, pão amanhecido..." />
+          <button id="searchBtn" class="btn" type="button">Buscar</button>
+        </div>
 
         <div class="cards">
-          <article class="card">
-            <h2>Salada Verde</h2>
-            <p>Folhas, tomate, pepino, azeite e limão.</p>
-          </article>
+          <article class="card"><h3>Bolo de Casca de Banana</h3><p>Banana, casca de banana, farinha e canela.</p></article>
+          <article class="card"><h3>Farofa de Talos</h3><p>Talos de couve, cenoura e farinha de mandioca.</p></article>
+          <article class="card"><h3>Pudim de Pão Amanhecido</h3><p>Pão amanhecido, leite, ovos e açúcar.</p></article>
+        </div>
 
-          <article class="card">
-            <h2>Sopa de Legumes</h2>
-            <p>Batata, cenoura, abobrinha, alho e cebola.</p>
-          </article>
+        <div id="recipeResults" class="cards"></div>
 
-          <article class="card">
-            <h2>Macarrão Leve</h2>
-            <p>Massa integral, molho caseiro e ervas frescas.</p>
+        <div class="chart-grid">
+          <article class="chart-card">
+            <h3>Desperdício de alimentos (milhões de toneladas/ano)</h3>
+            <canvas id="wasteChart"></canvas>
+          </article>
+          <article class="chart-card">
+            <h3>Perdas por etapa da cadeia (%)</h3>
+            <canvas id="chainChart"></canvas>
           </article>
         </div>
       </section>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/receitas.js"></script>
   </body>
 </html>

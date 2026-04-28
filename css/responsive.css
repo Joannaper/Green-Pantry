@@ -2,6 +2,12 @@
   .cards {
     grid-template-columns: 1fr 1fr;
   }
+
+  .chart-grid,
+  .tips-grid,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 768px) {
@@ -35,6 +41,10 @@
 
   .cards {
     grid-template-columns: 1fr;
+  }
+
+  .search-row {
+    flex-direction: column;
   }
 
   h1 {

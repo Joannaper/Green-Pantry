@@ -1,11 +1,11 @@
 :root {
-  --nav-bg: #264653;
-  --link-color: #ffffff;
-  --link-hover: #cfe8ef;
-  --text: #1f2937;
-  --bg: #f8fafc;
+  --verde-menta: #3d6b47;
+  --azul-petroleo: #264653;
+  --branco-gelo: #f7faf8;
+  --laranja-queimada: #e76f51;
+  --texto: #1f2937;
   --card-bg: #ffffff;
-  --border: #e5e7eb;
+  --border: #dbe5df;
 }
 
 * {
@@ -20,19 +20,18 @@ html {
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  color: var(--text);
-  background: var(--bg);
+  color: var(--texto);
+  background: var(--branco-gelo);
   line-height: 1.5;
 }
 
-/* Navbar fixa */
 .navbar {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
-  background: var(--nav-bg);
+  background: var(--azul-petroleo);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
@@ -44,6 +43,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .logo {
@@ -52,25 +52,28 @@ body {
   display: block;
 }
 
+.nav {
+  margin-left: auto;
+}
+
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 24px;
+  gap: 18px;
 }
 
 .nav-links a {
   text-decoration: none;
-  color: var(--link-color);
-  font-weight: 600;
+  color: #fff;
+  font-weight: 700;
   transition: color 0.2s ease;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
-  color: var(--link-hover);
+  color: var(--verde-menta);
 }
 
-/* Botão menu mobile */
 .menu-toggle {
   display: none;
   background: transparent;
@@ -86,7 +89,6 @@ body {
   margin: 5px 0;
 }
 
-/* Conteúdo com espaço abaixo da navbar fixa */
 .page {
   max-width: 1120px;
   margin: 0 auto;
@@ -94,9 +96,9 @@ body {
 }
 
 .hero {
-  min-height: 60vh;
+  min-height: 62vh;
   display: grid;
-  place-content: center;
+  align-content: center;
   gap: 14px;
 }
 
@@ -105,11 +107,16 @@ h1 {
   margin-bottom: 8px;
 }
 
+h2 {
+  color: var(--azul-petroleo);
+  margin-bottom: 10px;
+}
+
 .btn {
   display: inline-block;
   border: 0;
   border-radius: 8px;
-  background: #2a9d8f;
+  background: var(--laranja-queimada);
   color: #fff;
   text-decoration: none;
   padding: 10px 16px;
@@ -131,27 +138,91 @@ h1 {
 .card {
   background: var(--card-bg);
   border: 1px solid var(--border);
+  border-left: 4px solid var(--verde-menta);
   border-radius: 10px;
   padding: 16px;
 }
 
-.form {
+.search-row {
+  margin: 16px 0 6px;
+  display: flex;
+  gap: 10px;
+}
+
+.search-row input {
+  flex: 1;
+}
+
+.chart-grid {
+  margin-top: 20px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.chart-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.tips-grid {
+  margin-top: 14px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.initiative-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.initiative-card a {
+  color: var(--azul-petroleo);
+  font-weight: 700;
+}
+
+.form,
+.planner-form {
   margin-top: 16px;
-  max-width: 600px;
+  max-width: 700px;
   display: grid;
   gap: 8px;
 }
 
+.grid-2 {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+
 .form input,
-.form textarea {
+.form textarea,
+.planner-form input,
+.planner-form select {
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   padding: 10px;
   font: inherit;
+  background: #fff;
 }
 
-.feedback {
+.feedback,
+.planner-output {
   min-height: 22px;
   margin-top: 8px;
   font-weight: 600;
+}
+
+.planner-output {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  font-weight: 400;
 }
