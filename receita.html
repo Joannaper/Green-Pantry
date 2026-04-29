@@ -6,60 +6,27 @@
     <title>Green Pantry | Receitas Sustentáveis</title>
     <link rel="icon" href="favico-green-pantry.png" />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
   </head>
-  <body>
-    <header class="navbar">
-      <div class="navbar-container">
-        <a href="index.html" class="logo-link" aria-label="Ir para início">
-          <img src="img/logo_green_pantry.png" alt="Logo Green Pantry" class="logo" />
-        </a>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
-          <span></span><span></span><span></span>
-        </button>
-
-        <nav id="mainNav" class="nav" aria-label="Navegação principal">
-          <ul class="nav-links">
-            <li><a href="index.html">Início</a></li>
-            <li><a class="active" href="receita.html">Receitas</a></li>
-            <li><a href="dicas-armazenamento.html">Dicas de Armazenamento</a></li>
-            <li><a href="iniciativas.html">Iniciativas</a></li>
-            <li><a href="planejamento-alimentar.html">Planejamento Alimentar</a></li>
-            <li><a href="contato.html">Contato</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+  <body data-page="receitas">
+    <div id="header-slot"></div>
 
     <main class="page">
-      <section class="recipes-hero">
+      <section class="recipes-hero hero-banner">
         <h1>Receitas que Transformam</h1>
-        <p>
-          Cascas, talos, sementes e sobras que você jogaria fora viram pratos
-          deliciosos. Busque pelo ingrediente que você tem em casa!
-        </p>
+        <p>Cascas, talos e sobras ganham novas combinações com apoio de IA para aproveitar o que já está na sua cozinha.</p>
         <div class="search-row recipes-search">
-          <input
-            id="recipeSearch"
-            type="text"
-            placeholder="Digite um ingrediente: banana, casca, pão..."
-          />
+          <input id="recipeSearch" type="text" placeholder="Digite um ingrediente ou sobra: arroz, pão amanhecido, talos..." />
           <button id="searchBtn" class="btn" type="button">Buscar</button>
         </div>
       </section>
 
       <section class="recipes-body">
-        <h2 class="with-icon">🍃 Aproveitamento Integral</h2>
+        <h2 class="with-icon">Aproveitamento Integral</h2>
         <div class="category-buttons" id="categoryButtons">
-          <button class="category-btn active" data-category="todas">🌿 Todas</button>
-          <button class="category-btn" data-category="cascas-talos">🍌 Cascas e Talos</button>
-          <button class="category-btn" data-category="caldos-sopas">🍲 Caldos e Sopas</button>
-          <button class="category-btn" data-category="bebidas">🥤 Bebidas</button>
-          <button class="category-btn" data-category="petiscos">🥨 Petiscos</button>
-          <button class="category-btn" data-category="molhos-pastas">🥫 Molhos e Pastas</button>
-          <button class="category-btn" data-category="doces">🍰 Doces</button>
-          <button class="category-btn" data-category="pratos-principais">🍽️ Pratos Principais</button>
+          <button class="category-btn active" data-category="todas">Todas</button>
+          <button class="category-btn" data-category="salgadas">Salgadas</button>
+          <button class="category-btn" data-category="sopas">Sopas</button>
+          <button class="category-btn" data-category="lanches">Lanches</button>
         </div>
 
         <div id="recipeResults" class="cards recipe-cards"></div>
@@ -71,46 +38,11 @@
           <ul id="selectedRecipeIngredients"></ul>
           <h3>Modo de preparo</h3>
           <ol id="selectedRecipeSteps"></ol>
+          <button id="backToRecipesBtn" class="btn btn-secondary" type="button">Voltar para lista</button>
         </article>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <div class="footer-main">
-        <section>
-          <img src="img/logo_green_pantry.png" alt="Logo Green Pantry" class="footer-logo" />
-          <p>
-            O Green Pantry promove sustentabilidade e reduz o desperdício de
-            alimentos com receitas, educação e planejamento consciente.
-          </p>
-        </section>
-        <section>
-          <h3 class="footer-title">Links rápidos</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="receita.html">Receitas</a></li>
-            <li><a href="dicas-armazenamento.html">Dicas de Armazenamento</a></li>
-            <li><a href="iniciativas.html">Iniciativas</a></li>
-            <li><a href="planejamento-alimentar.html">Planejamento Alimentar</a></li>
-            <li><a href="contato.html">Contato</a></li>
-          </ul>
-        </section>
-        <section class="footer-contact">
-          <h3 class="footer-title">Contatos e redes</h3>
-          <a href="mailto:contato@greenpantry.com">contato@greenpantry.com</a>
-          <div class="social-links">
-            <a class="social-icon" href="#" aria-label="Facebook">f</a>
-            <a class="social-icon" href="#" aria-label="Instagram">ig</a>
-            <a class="social-icon" href="#" aria-label="LinkedIn">in</a>
-            <a class="social-icon" href="mailto:contato@greenpantry.com" aria-label="E-mail">@</a>
-          </div>
-        </section>
-      </div>
-      <div class="footer-bottom">© 2026 - Todos os direitos reservados</div>
-    </footer>
-
-    <script src="js/menu.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/articles.js"></script>
+    <div id="footer-slot"></div>
+    <script src="js/script.js"></script>
   </body>
 </html>

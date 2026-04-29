@@ -6,75 +6,35 @@
     <title>Green Pantry | Dicas de Armazenamento</title>
     <link rel="icon" href="favico-green-pantry.png" />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
   </head>
-  <body>
-    <header class="navbar">
-      <div class="navbar-container">
-        <a href="index.html" class="logo-link" aria-label="Ir para início">
-          <img src="img/logo_green_pantry.png" alt="Logo Green Pantry" class="logo" />
-        </a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
-          <span></span><span></span><span></span>
-        </button>
-        <nav id="mainNav" class="nav" aria-label="Navegação principal">
-          <ul class="nav-links">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="receita.html">Receitas</a></li>
-            <li><a class="active" href="dicas-armazenamento.html">Dicas de Armazenamento</a></li>
-            <li><a href="iniciativas.html">Iniciativas</a></li>
-            <li><a href="planejamento-alimentar.html">Planejamento Alimentar</a></li>
-            <li><a href="contato.html">Contato</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+  <body data-page="dicas">
+    <div id="header-slot"></div>
     <main class="page">
-      <section>
+      <section class="hero-banner storage-hero">
         <h1>Dicas de Armazenamento</h1>
-        <p>Conserve melhor os alimentos para aumentar a durabilidade e reduzir desperdícios.</p>
+        <p>Descubra o melhor modo de conservar alimentos com base no tipo e na validade disponível.</p>
+      </section>
+
+      <section class="section-block storage-panel">
+        <h2>Assistente de armazenamento com IA</h2>
+        <div class="search-row storage-search">
+          <input id="storageInput" type="text" placeholder="Ex.: folhas, pão, frutas maduras, arroz cozido" />
+          <input id="storageValidity" type="number" min="1" placeholder="Validade em dias" />
+          <button id="storageBtn" class="btn" type="button">Recomendar</button>
+        </div>
+        <p id="storageOutput"></p>
+      </section>
+
+      <section class="section-block">
         <div class="tips-grid">
-          <article class="card"><h3>🥬 Folhas verdes</h3><p>Lave, seque bem e guarde em pote com papel-toalha.</p></article>
-          <article class="card"><h3>🍞 Pães</h3><p>Congele em porções para descongelar apenas o necessário.</p></article>
-          <article class="card"><h3>🍅 Tomates</h3><p>Fora da geladeira até amadurecer; depois, refrigere.</p></article>
-          <article class="card"><h3>🥕 Legumes</h3><p>Armazene em gavetas separadas para controlar umidade.</p></article>
+          <article class="card"><h3>Folhas verdes</h3><p>Lave, seque totalmente e guarde em pote com papel absorvente.</p></article>
+          <article class="card"><h3>Pães</h3><p>Congele em porções pequenas para evitar perda por ressecamento.</p></article>
+          <article class="card"><h3>Tomates</h3><p>Fora da geladeira até amadurecer. Depois, refrigere por curto período.</p></article>
+          <article class="card"><h3>Legumes</h3><p>Use gavetas separadas por umidade e mantenha ventilação no recipiente.</p></article>
         </div>
       </section>
     </main>
-    <footer class="site-footer">
-      <div class="footer-main">
-        <section>
-          <img src="img/logo_green_pantry.png" alt="Logo Green Pantry" class="footer-logo" />
-          <p>
-            O Green Pantry promove sustentabilidade e reduz o desperdício de
-            alimentos com receitas, educação e planejamento consciente.
-          </p>
-        </section>
-        <section>
-          <h3 class="footer-title">Links rápidos</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="receita.html">Receitas</a></li>
-            <li><a href="dicas-armazenamento.html">Dicas de Armazenamento</a></li>
-            <li><a href="iniciativas.html">Iniciativas</a></li>
-            <li><a href="planejamento-alimentar.html">Planejamento Alimentar</a></li>
-            <li><a href="contato.html">Contato</a></li>
-          </ul>
-        </section>
-        <section class="footer-contact">
-          <h3 class="footer-title">Contatos e redes</h3>
-          <a href="mailto:contato@greenpantry.com">contato@greenpantry.com</a>
-          <div class="social-links">
-            <a class="social-icon" href="#" aria-label="Facebook">f</a>
-            <a class="social-icon" href="#" aria-label="Instagram">ig</a>
-            <a class="social-icon" href="#" aria-label="LinkedIn">in</a>
-            <a class="social-icon" href="mailto:contato@greenpantry.com" aria-label="E-mail">@</a>
-          </div>
-        </section>
-      </div>
-      <div class="footer-bottom">© 2026 - Todos os direitos reservados</div>
-    </footer>
-    <script src="js/menu.js"></script>
-    <script src="js/main.js"></script>
+    <div id="footer-slot"></div>
+    <script src="js/script.js"></script>
   </body>
 </html>

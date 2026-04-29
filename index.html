@@ -4,39 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Green Pantry | Início</title>
-    <link rel="icon" href="logo-pantry.png" />
+    <link rel="icon" href="favico-green-pantry.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Quicksand:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
   </head>
-  <body>
-    <header class="navbar">
-      <div class="navbar-container">
-        <a href="index.html" class="logo-link" aria-label="Ir para início">
-          <img src="img/logo_green.png" alt="Logo Green Pantry" class="logo" />
-        </a>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
-          <span></span><span></span><span></span>
-        </button>
-
-        <nav id="mainNav" class="nav" aria-label="Navegação principal">
-          <ul class="nav-links">
-            <li><a class="active" href="index.html">Início</a></li>
-            <li><a href="receita.html">Receitas</a></li>
-            <li><a href="dicas-armazenamento.html">Dicas de Armazenamento</a></li>
-            <li><a href="iniciativas.html">Iniciativas</a></li>
-            <li><a href="planejamento-alimentar.html">Planejamento Alimentar</a></li>
-            <li><a href="contato.html">Contato</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+  <body data-page="home">
+    <div id="header-slot"></div>
 
     <main class="page">
       <section class="hero hero-home section-surface">
@@ -44,128 +19,33 @@
           <p class="tag">Sustentabilidade viva e acolhedora</p>
           <h1>Menos desperdício. Mais consciência. Melhor planeta.</h1>
           <p>
-            O Green Pantry transforma sobras em soluções: receitas de aproveitamento,
-            planejamento inteligente e educação alimentar para pessoas e empresas.
+            O Green Pantry transforma sobras em soluções: receitas de reaproveitamento,
+            dicas de armazenamento e educação alimentar para pessoas e empresas.
           </p>
           <div class="hero-actions">
-            <a class="btn" href="planejamento-alimentar.html">Comece agora</a>
+            <a class="btn" href="dicas-armazenamento.html">Comece agora</a>
             <a class="btn btn-secondary" href="receita.html">Explorar receitas</a>
           </div>
         </div>
         <div class="hero-media">
-          <img
-            src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=1200"
-            alt="Alimentos frescos e coloridos em composição plana"
-          />
+          <img src="img/despensa-de-alimentos.png" alt="Despensa de alimentos organizada" />
         </div>
       </section>
 
       <section class="section-block section-surface">
-        <h2>O que você encontra no Green Pantry</h2>
-        <div class="cards cards-5">
-          <a class="card feature-card" href="receita.html">
-            <h3>Receitas de Aproveitamento</h3>
-            <p>Use talos, cascas e sobras com criatividade e sabor.</p>
-          </a>
-          <a class="card feature-card" href="receita.html#dados-impacto">
-            <h3>Dados & Impacto</h3>
-            <p>Visualize números do desperdício no Brasil e no mundo.</p>
-          </a>
-          <a class="card feature-card" href="dicas-armazenamento.html">
-            <h3>Armazenamento Inteligente</h3>
-            <p>Conserve melhor frutas, verduras e outros alimentos.</p>
-          </a>
-          <a class="card feature-card" href="planejamento-alimentar.html">
-            <h3>Consumo Consciente</h3>
-            <p>Planeje compras para evitar desperdício e economizar mais.</p>
-          </a>
-          <a class="card feature-card" href="iniciativas.html">
-            <h3>Iniciativas e Aplicativos</h3>
-            <p>Conheça projetos que conectam restaurantes e ONGs.</p>
-          </a>
-        </div>
-      </section>
-
-      <section class="impact-strip">
-        <article>
-          <strong>1/3</strong>
-          <p>dos alimentos produzidos no mundo é desperdiçado.</p>
-        </article>
-        <article>
-          <strong>46 mi t/ano</strong>
-          <p>é a perda estimada no Brasil.</p>
-        </article>
-        <article>
-          <strong>R$ 1.000/ano</strong>
-          <p>é o valor médio perdido por família com desperdício.</p>
-        </article>
-      </section>
-
-      <section class="section-block section-surface">
-        <div class="section-head">
-          <h2>Receitas em destaque</h2>
-          <a class="mini-link" href="receita.html">Ver todas</a>
-        </div>
-        <div class="search-row">
-          <input id="homeRecipeSearch" type="text" placeholder="Digite um ingrediente para buscar receitas..." />
-          <button id="homeRecipeBtn" class="btn" type="button">Buscar</button>
-        </div>
-        <div id="homeRecipeResults" class="cards">
+        <h2>Receitas em destaque</h2>
+        <div class="cards">
           <article class="card">
-            <h3>Chips de casca de banana</h3>
-            <p><span class="pill">Cascas</span></p>
+            <h3>Bolinho de arroz e talos</h3>
+            <p>Aproveitamento completo de sobras já cozidas.</p>
           </article>
           <article class="card">
-            <h3>Caldo de talos de couve</h3>
-            <p><span class="pill">Talos</span></p>
+            <h3>Sopa de cascas de abóbora</h3>
+            <p>Conforto e sabor com desperdício zero.</p>
           </article>
           <article class="card">
-            <h3>Bolo de casca de abacaxi</h3>
-            <p><span class="pill">Cascas</span></p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section-block planner-preview section-surface">
-        <div>
-          <h2>Planejamento inteligente com IA</h2>
-          <p>
-            Para pessoa física ou empresa: gere lista de compras exata, receba alertas de
-            validade e sugestões de receitas com ingredientes prestes a vencer.
-          </p>
-          <ul>
-            <li>Lista de compras inteligente</li>
-            <li>Substituições sustentáveis</li>
-            <li>Dicas personalizadas de armazenamento</li>
-          </ul>
-          <a class="btn" href="planejamento-alimentar.html">Testar planejamento</a>
-        </div>
-        <div class="mockup">
-          <h3>Prévia do painel</h3>
-          <p>Validade média da semana: <strong>4 dias</strong></p>
-          <p>Itens com alerta: <strong>3</strong></p>
-          <p>Receitas recomendadas: <strong>5</strong></p>
-        </div>
-      </section>
-
-      <section class="section-block section-surface">
-        <h2>Iniciativas e comunidade</h2>
-        <div class="cards cards-4">
-          <article class="card">
-            <h3>Too Good To Go</h3>
-            <p>Conecta consumidores a excedentes de restaurantes e mercados.</p>
-          </article>
-          <article class="card">
-            <h3>Banco de Alimentos</h3>
-            <p>Distribuição de excedentes para quem mais precisa.</p>
-          </article>
-          <article class="card">
-            <h3>Mesa Brasil Sesc</h3>
-            <p>Rede nacional de redução de perdas e apoio social.</p>
-          </article>
-          <article class="card">
-            <h3>Comida Invisível</h3>
-            <p>Ecossistema que aproxima doadores e organizações sociais.</p>
+            <h3>Torrada com pão amanhecido</h3>
+            <p>Receita rápida para reaproveitar no café.</p>
           </article>
         </div>
       </section>
@@ -174,13 +54,22 @@
         <h2>Comece hoje sua jornada de consumo consciente</h2>
         <p>Faça parte do Green Pantry e transforme seus hábitos alimentares.</p>
         <div class="hero-actions">
-          <a class="btn" href="planejamento-alimentar.html">Criar conta grátis</a>
-          <a class="btn btn-secondary" href="planejamento-alimentar.html">Sou empresa</a>
+          <a class="btn" href="contato.html">Entrar em contato</a>
+          <a class="btn btn-secondary" href="receita.html">Ver receitas</a>
+        </div>
+      </section>
+
+      <section class="section-block section-surface">
+        <h2>O que você encontra no Green Pantry</h2>
+        <div class="cards cards-4">
+          <a class="card feature-card" href="receita.html"><h3>Receitas de aproveitamento</h3><p>Talos, cascas e sobras viram refeições completas.</p></a>
+          <a class="card feature-card" href="dicas-armazenamento.html"><h3>Armazenamento inteligente</h3><p>Mais durabilidade e menos perdas na rotina.</p></a>
+          <a class="card feature-card" href="iniciativas.html"><h3>Iniciativas sustentáveis</h3><p>Projetos e apps que fazem diferença no Brasil.</p></a>
+          <a class="card feature-card" href="contato.html"><h3>Comunidade ativa</h3><p>Converse com o time e participe da proposta.</p></a>
         </div>
       </section>
     </main>
-
-    <script src="js/menu.js"></script>
-    <script src="js/main.js"></script>
+    <div id="footer-slot"></div>
+    <script src="js/script.js"></script>
   </body>
 </html>
