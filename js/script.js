@@ -47,7 +47,10 @@
       { nome: "Bolinho de arroz com talos", categoria: "salgadas", ingredientes: ["arroz", "talos", "sobra de legumes"], descricao: "Aproveita arroz e legumes já cozidos.", passos: ["Misture arroz, talos picados e ovo.", "Acerte o sal e adicione farinha até dar liga.", "Modele e asse por 25 minutos."] },
       { nome: "Creme de cascas de abóbora", categoria: "sopas", ingredientes: ["abobora", "cascas", "cebola"], descricao: "Creme leve feito com cascas e temperos simples.", passos: ["Refogue cebola com cascas higienizadas.", "Adicione água e cozinhe até amaciar.", "Bata, ajuste temperos e sirva."] },
       { nome: "Torrada de pão amanhecido com pasta verde", categoria: "lanches", ingredientes: ["pao amanhecido", "talos", "salsinha"], descricao: "Lanche rápido com pão e folhas sobrando.", passos: ["Fatie e asse o pão amanhecido.", "Bata talos, salsinha, azeite e limão.", "Cubra as torradas e finalize com sementes."] },
-      { nome: "Refogado de sobras da geladeira", categoria: "salgadas", ingredientes: ["sobras", "legumes", "arroz"], descricao: "Receita coringa para final de semana.", passos: ["Separe sobras de legumes e arroz.", "Refogue alho/cebola e adicione os ingredientes.", "Finalize com ervas e sirva quente."] }
+      { nome: "Refogado de sobras da geladeira", categoria: "salgadas", ingredientes: ["sobras", "legumes", "arroz"], descricao: "Receita coringa para final de semana.", passos: ["Separe sobras de legumes e arroz.", "Refogue alho/cebola e adicione os ingredientes.", "Finalize com ervas e sirva quente."] },
+      { nome: "Sopa de pão com tomate maduro", categoria: "sopas", ingredientes: ["pao amanhecido", "tomate", "sobras"], descricao: "Sopa encorpada para aproveitar pão e tomate maduros.", passos: ["Refogue alho e tomate.", "Adicione caldo e cubos de pão.", "Cozinhe até engrossar e finalize com ervas."] },
+      { nome: "Panqueca de casca de banana", categoria: "lanches", ingredientes: ["casca de banana", "banana", "aveia"], descricao: "Panqueca doce para café da manhã sem desperdício.", passos: ["Bata casca higienizada com banana e aveia.", "Aqueça frigideira e despeje porções.", "Doure dos dois lados e sirva."] },
+      { nome: "Arroz de forno com legumes", categoria: "salgadas", ingredientes: ["arroz", "legumes", "queijo"], descricao: "Reaproveite arroz pronto em um prato completo.", passos: ["Misture arroz cozido, legumes e molho.", "Transfira para refratário e cubra com queijo.", "Asse até gratinar."] }
     ];
 
     var activeCategory = "todas";
@@ -94,10 +97,13 @@
         var byTerm = !term || normalize(recipe.nome).indexOf(term) >= 0 || recipe.ingredientes.some(function (i) { return normalize(i).indexOf(term) >= 0; });
         return byCategory && byTerm;
       });
+      selectedPanel.classList.add("auth-hidden");
+      results.classList.remove("hidden");
       render(filtered);
     }
 
     searchBtn.addEventListener("click", applyFilter);
+    searchInput.addEventListener("input", applyFilter);
     searchInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); applyFilter(); } });
     categoryButtons.forEach(function (button) {
       button.addEventListener("click", function () {
@@ -112,28 +118,66 @@
 
   function initStoragePage() {
     var input = document.getElementById("storageInput");
-    var validade = document.getElementById("storageValidity");
     var btn = document.getElementById("storageBtn");
     var output = document.getElementById("storageOutput");
-    if (!input || !validade || !btn || !output) return;
+    if (!input || !btn || !output) return;
 
     var base = {
-      "folhas": "Guarde em pote com papel-toalha e sem umidade.",
-      "frutas maduras": "Congele em porções para sucos e vitaminas.",
-      "pao": "Fatie e congele. Retire apenas a porção do dia.",
-      "arroz cozido": "Mantenha em pote fechado e consuma em até 3 dias."
+      "folhas": {
+        dica: "Guarde folhas secas em pote com papel-toalha, sem umidade.",
+        correto: "5 a 7 dias",
+        incorreto: "2 a 3 dias"
+      },
+      "folhas verdes": {
+        dica: "Guarde folhas secas em pote com papel-toalha, sem umidade.",
+        correto: "5 a 7 dias",
+        incorreto: "2 a 3 dias"
+      },
+      "pao": {
+        dica: "Fatie e congele em porções; descongele somente o necessário.",
+        correto: "30 a 90 dias (congelado)",
+        incorreto: "2 a 4 dias em temperatura ambiente"
+      },
+      "pao frances": {
+        dica: "Congele logo após esfriar para manter textura.",
+        correto: "30 dias (congelado)",
+        incorreto: "1 a 2 dias"
+      },
+      "tomate": {
+        dica: "Mantenha fora da geladeira até amadurecer; depois, refrigere.",
+        correto: "5 a 7 dias",
+        incorreto: "2 a 3 dias quando muito maduro em temperatura ambiente"
+      },
+      "tomates": {
+        dica: "Mantenha fora da geladeira até amadurecer; depois, refrigere.",
+        correto: "5 a 7 dias",
+        incorreto: "2 a 3 dias quando muito maduro em temperatura ambiente"
+      },
+      "legumes": {
+        dica: "Armazene em gaveta ventilada, separados por tipo e umidade.",
+        correto: "7 a 14 dias (depende do legume)",
+        incorreto: "3 a 6 dias"
+      }
     };
 
     btn.addEventListener("click", function () {
       var food = normalize(input.value);
-      var days = Number(validade.value || 0);
-      if (!food || !days) {
-        output.textContent = "Informe tipo de alimento e validade estimada.";
+      if (!food) {
+        output.textContent = "Digite um alimento para receber as dicas.";
         return;
       }
-      var tip = base[food] || "Use recipiente hermético, etiqueta com data e método PEPS.";
-      var urgency = days <= 2 ? "Consuma primeiro ou congele hoje para evitar desperdício." : "Você ainda tem janela segura para consumo com bom armazenamento.";
-      output.innerHTML = "<strong>Recomendação IA:</strong> " + tip + "<br /><strong>Validade:</strong> " + urgency;
+      var info = base[food];
+      if (!info) {
+        output.innerHTML =
+          "<strong>Dica de armazenamento:</strong> use recipiente hermético, etiqueta de data e método PEPS." +
+          "<br /><strong>Duração média (armazenado corretamente):</strong> varia entre 4 e 10 dias." +
+          "<br /><strong>Duração média (armazenado de outra forma):</strong> 1 a 4 dias.";
+        return;
+      }
+      output.innerHTML =
+        "<strong>Dica de armazenamento:</strong> " + info.dica +
+        "<br /><strong>Duração média (armazenado corretamente):</strong> " + info.correto +
+        "<br /><strong>Duração média (armazenado de outra forma):</strong> " + info.incorreto + ".";
     });
   }
 
