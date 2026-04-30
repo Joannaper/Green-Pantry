@@ -1,28 +1,3 @@
-@media (max-width: 900px) {
-  .cards {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .cards-5,
-  .impact-strip,
-  .hero-home,
-  .planner-preview,
-  .content-layout,
-  .article-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .chart-grid,
-  .tips-grid,
-  .grid-2 {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-main {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 768px) {
   .menu-toggle {
     display: block;
@@ -74,5 +49,50 @@
 
   h2 {
     font-size: 1.4rem;
+  }
+}
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cards-5,
+  .impact-strip,
+  .hero-home,
+  .planner-preview,
+  .content-layout,
+  .article-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-grid,
+  .tips-grid,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 1400px) {
+  .navbar-container,
+  .page,
+  .footer-main {
+    max-width: 1320px;
+  }
+}
+@media (max-width: 1024px) {
+  .cards,
+  .tips-grid,
+  .recipe-cards,
+  .hero-home,
+  .cards-4,
+  .cards-features {
+    grid-template-columns: 1fr;
+  }
+  .footer-main {
+    grid-template-columns: 1fr;
+    max-width: var(--container);
   }
 }

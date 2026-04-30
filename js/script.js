@@ -116,75 +116,106 @@
     applyFilter();
   }
 
-  function initStoragePage() {
-    var input = document.getElementById("storageInput");
-    var btn = document.getElementById("storageBtn");
-    var output = document.getElementById("storageOutput");
-    if (!input || !btn || !output) return;
+  function initDicasArmazenamentoPage() {
+    var listView = document.getElementById("dicasListView");
+    var detailView = document.getElementById("dicasDetailView");
+    if (!listView || !detailView) return;
 
-    var base = {
-      "folhas": {
-        dica: "Guarde folhas secas em pote com papel-toalha, sem umidade.",
-        correto: "5 a 7 dias",
-        incorreto: "2 a 3 dias"
-      },
-      "folhas verdes": {
-        dica: "Guarde folhas secas em pote com papel-toalha, sem umidade.",
-        correto: "5 a 7 dias",
-        incorreto: "2 a 3 dias"
-      },
-      "pao": {
-        dica: "Fatie e congele em porções; descongele somente o necessário.",
-        correto: "30 a 90 dias (congelado)",
-        incorreto: "2 a 4 dias em temperatura ambiente"
-      },
-      "pao frances": {
-        dica: "Congele logo após esfriar para manter textura.",
-        correto: "30 dias (congelado)",
-        incorreto: "1 a 2 dias"
-      },
-      "tomate": {
-        dica: "Mantenha fora da geladeira até amadurecer; depois, refrigere.",
-        correto: "5 a 7 dias",
-        incorreto: "2 a 3 dias quando muito maduro em temperatura ambiente"
-      },
-      "tomates": {
-        dica: "Mantenha fora da geladeira até amadurecer; depois, refrigere.",
-        correto: "5 a 7 dias",
-        incorreto: "2 a 3 dias quando muito maduro em temperatura ambiente"
-      },
-      "legumes": {
-        dica: "Armazene em gaveta ventilada, separados por tipo e umidade.",
-        correto: "7 a 14 dias (depende do legume)",
-        incorreto: "3 a 6 dias"
-      }
+    var labels = {
+      folhas: "Folhas verdes",
+      legumes: "Legumes",
+      paes: "Pães",
+      tomates: "Tomates",
+      carne: "Carne e proteínas"
+    };
+    var leads = {
+      folhas: "Lave, seque bem e use recipientes que reduzam umidade para as folhas durarem mais.",
+      legumes: "Gaveta ventilada, pouca umidade e separação por tipo ajudam a manter textura e sabor.",
+      paes: "Congelar em porções no dia da compra evita ressecamento e perda na bancada.",
+      tomates: "Respeite o amadurecimento na bancada antes de levar à geladeira, quando for o caso.",
+      carne: "Mantenha a cadeia do frio, porções etiquetadas e descongelamento seguro."
     };
 
-    btn.addEventListener("click", function () {
-      var food = normalize(input.value);
-      if (!food) {
-        output.textContent = "Digite um alimento para receber as dicas.";
-        return;
+    var titleEl = document.getElementById("dicasDetailTitle");
+    var leadEl = document.getElementById("dicasDetailLead");
+    var backBtn = document.getElementById("dicasBackBtn");
+    var panes = detailView.querySelectorAll(".storage-category-pane");
+    var picks = document.querySelectorAll(".tip-card--pick");
+
+    function parseHash() {
+      var raw = (window.location.hash || "").replace(/^#/, "").toLowerCase().trim();
+      return labels[raw] ? raw : null;
+    }
+
+    function showList() {
+      document.body.classList.remove("dicas-detail-mode");
+      listView.hidden = false;
+      detailView.hidden = true;
+      document.title = "Green Pantry | Dicas de Armazenamento";
+      if (window.location.hash) {
+        history.replaceState(null, "", "dicas-armazenamento.html");
       }
-      var info = base[food];
-      if (!info) {
-        output.innerHTML =
-          "<strong>Dica de armazenamento:</strong> use recipiente hermético, etiqueta de data e método PEPS." +
-          "<br /><strong>Duração média (armazenado corretamente):</strong> varia entre 4 e 10 dias." +
-          "<br /><strong>Duração média (armazenado de outra forma):</strong> 1 a 4 dias.";
-        return;
-      }
-      output.innerHTML =
-        "<strong>Dica de armazenamento:</strong> " + info.dica +
-        "<br /><strong>Duração média (armazenado corretamente):</strong> " + info.correto +
-        "<br /><strong>Duração média (armazenado de outra forma):</strong> " + info.incorreto + ".";
+      window.scrollTo(0, 0);
+    }
+
+    function showDetail(slug) {
+      document.body.classList.add("dicas-detail-mode");
+      listView.hidden = true;
+      detailView.hidden = false;
+      var name = labels[slug];
+      var fullTitle = "Como armazenar " + name;
+      if (titleEl) titleEl.textContent = fullTitle;
+      if (leadEl) leadEl.textContent = leads[slug] || "";
+      document.title = "Green Pantry | " + fullTitle;
+      panes.forEach(function (el) {
+        el.hidden = el.getAttribute("data-category") !== slug;
+      });
+      history.replaceState(null, "", "#" + slug);
+      window.scrollTo(0, 0);
+      if (backBtn) backBtn.focus();
+    }
+
+    function syncFromHash() {
+      var slug = parseHash();
+      if (slug) showDetail(slug);
+      else showList();
+    }
+
+    picks.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var slug = btn.getAttribute("data-category");
+        if (!labels[slug]) return;
+        window.location.hash = slug;
+      });
     });
+
+    if (backBtn) {
+      backBtn.addEventListener("click", function () {
+        if (window.location.hash) {
+          window.location.hash = "";
+        } else {
+          showList();
+        }
+      });
+    }
+
+    window.addEventListener("hashchange", syncFromHash);
+    syncFromHash();
   }
 
   function initContactForm() {
     var form = document.getElementById("contactForm");
     var feedback = document.getElementById("formFeedback");
     if (!form || !feedback) return;
+
+    if (window.location.hash === "#mensagem") {
+      var mensagemField = document.getElementById("mensagem");
+      if (mensagemField) {
+        mensagemField.focus();
+        mensagemField.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var nome = form.nome.value.trim();
@@ -202,7 +233,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     loadPartials().then(function () {
       initRecipePage();
-      initStoragePage();
+      initDicasArmazenamentoPage();
       initContactForm();
     });
   });
