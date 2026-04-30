@@ -14,13 +14,23 @@
     border-top: 1px solid rgba(255, 255, 255, 0.15);
   }
 
-  .nav.open {
+  .nav-menu-checkbox:checked ~ .nav {
     display: block;
   }
 
   .nav-links {
     flex-direction: column;
     gap: 12px;
+  }
+
+  .nav-links a {
+    color: #f8f9f7;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active,
+  .nav-links a[aria-current="page"] {
+    color: var(--laranja-queimada);
   }
 
   .page {

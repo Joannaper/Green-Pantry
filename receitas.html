@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Green Pantry | Receitas Sustentáveis</title>
+    <link rel="icon" href="favico-green-pantry.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="navbar-container">
+        <input type="checkbox" id="nav-menu-state" class="nav-menu-checkbox" />
+        <a href="index.html" class="logo-link" aria-label="Ir para início">
+          <img src="img/logo_green_pantry.png" alt="Logo Green Pantry" class="logo" width="180" height="70" />
+        </a>
+        <label for="nav-menu-state" class="menu-toggle" aria-label="Abrir ou fechar menu">
+          <span></span><span></span><span></span>
+        </label>
+        <nav id="mainNav" class="nav" aria-label="Navegação principal">
+          <ul class="nav-links">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="dados.html">Dados</a></li>
+            <li><a href="receitas.html" aria-current="page">Receitas</a></li>
+            <li><a href="dicas.html">Dicas</a></li>
+            <li><a href="iniciativas.html">Iniciativas</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="recipes-hero hero-banner">
+        <h1>Receitas que Transformam</h1>
+        <p>Cascas, talos e sobras ganham novas combinações com o que você já tem na cozinha.</p>
+        <p class="storage-hint" style="max-width: 36rem; margin: 12px auto 0">
+          Use os filtros por tipo de prato e os atalhos por ingrediente. Cada receita abre na mesma página; use Voltar para retornar à lista.
+        </p>
+      </section>
+
+      <section class="recipes-body">
+        <input class="recipe-cat-radio" type="radio" name="rcat" id="rcat-todas" checked />
+        <input class="recipe-cat-radio" type="radio" name="rcat" id="rcat-salgadas" />
+        <input class="recipe-cat-radio" type="radio" name="rcat" id="rcat-sopas" />
+        <input class="recipe-cat-radio" type="radio" name="rcat" id="rcat-lanches" />
+
+        <div class="category-buttons">
+          <label for="rcat-todas" class="category-btn">Todas</label>
+          <label for="rcat-salgadas" class="category-btn">Salgadas</label>
+          <label for="rcat-sopas" class="category-btn">Sopas</label>
+          <label for="rcat-lanches" class="category-btn">Lanches</label>
+        </div>
+
+        <nav class="recipes-keywords" aria-label="Atalhos por ingrediente">
+          <h3>Atalhos por ingrediente</h3>
+          <div class="keyword-pills">
+            <a href="#receita-bolinho">Arroz</a>
+            <a href="#receita-refogado">Sobras</a>
+            <a href="#receita-creme">Cascas de abóbora</a>
+            <a href="#receita-torrada">Pão amanhecido</a>
+            <a href="#receita-sopa">Tomate</a>
+            <a href="#receita-panqueca">Banana / casca</a>
+            <a href="#receita-arroz">Legumes</a>
+          </div>
+        </nav>
+
+        <div id="lista-receitas" class="cards recipe-cards">
+          <article class="card recipe-card-preview" data-cat="salgadas">
+            <h3>Bolinho de arroz com talos</h3>
+            <p>Aproveita arroz e legumes já cozidos.</p>
+            <a class="btn" href="#receita-bolinho">Ver passo a passo</a>
+          </article>
+          <article class="card recipe-card-preview" data-cat="sopas">
+            <h3>Creme de cascas de abóbora</h3>
+            <p>Creme leve feito com cascas e temperos simples.</p>
+            <a class="btn" href="#receita-creme">Ver passo a passo</a>
+          </article>
+          <article class="card recipe-card-preview" data-cat="lanches">
+            <h3>Torrada de pão amanhecido com pasta verde</h3>
+            <p>Lanche rápido com pão e folhas sobrando.</p>
+            <a class="btn" href="#receita-torrada">Ver passo a passo</a>
+          </article>
+          <article class="card recipe-card-preview" data-cat="salgadas">
+            <h3>Refogado de sobras da geladeira</h3>
+            <p>Receita coringa para final de semana.</p>
+            <a class="btn" href="#receita-refogado">Ver passo a passo</a>
+          </article>
+          <article class="card recipe-card-preview" data-cat="sopas">
+            <h3>Sopa de pão com tomate maduro</h3>
+            <p>Sopa encorpada para aproveitar pão e tomate maduros.</p>
+            <a class="btn" href="#receita-sopa">Ver passo a passo</a>
+          </article>
+          <article class="card recipe-card-preview" data-cat="lanches">
+            <h3>Panqueca de casca de banana</h3>
+            <p>Panqueca doce para café da manhã sem desperdício.</p>
+            <a class="btn" href="#receita-panqueca">Ver passo a passo</a>
+          </article>
+          <article class="card recipe-card-preview" data-cat="salgadas">
+            <h3>Arroz de forno com legumes</h3>
+            <p>Reaproveite arroz pronto em um prato completo.</p>
+            <a class="btn" href="#receita-arroz">Ver passo a passo</a>
+          </article>
+        </div>
+
+        <article id="receita-bolinho" class="recipe-detail-view" tabindex="-1">
+          <a class="btn btn-secondary detail-back" href="receitas.html">Voltar para lista</a>
+          <h2>Bolinho de arroz com talos</h2>
+          <p>Aproveita arroz e legumes já cozidos.</p>
+          <h3>Ingredientes</h3>
+          <ul>
+            <li>Arroz cozido</li>
+            <li>Talos de legumes picados</li>
+            <li>Sobra de legumes</li>
+            <li>Ovo, farinha e sal a gosto</li>
+          </ul>
+          <h3>Modo de preparo</h3>
+          <ol>
+            <li>Misture arroz, talos picados e ovo.</li>
+            <li>Acerte o sal e adicione farinha até dar liga.</li>
+            <li>Modele e asse por 25 minutos.</li>
+          </ol>
+        </article>
+
+        <article id="receita-creme" class="recipe-detail-view" tabindex="-1">
+          <a class="btn btn-secondary detail-back" href="receitas.html">Voltar para lista</a>
+          <h2>Creme de cascas de abóbora</h2>
+          <p>Creme leve feito com cascas e temperos simples.</p>
+          <h3>Ingredientes</h3>
+          <ul>
+            <li>Cascas de abóbora higienizadas</li>
+            <li>Cebola</li>
+            <li>Abóbora (polpa opcional)</li>
+            <li>Água ou caldo, temperos</li>
+          </ul>
+          <h3>Modo de preparo</h3>
+          <ol>
+            <li>Refogue cebola com cascas higienizadas.</li>
+            <li>Adicione água e cozinhe até amaciar.</li>
+            <li>Bata, ajuste temperos e sirva.</li>
+          </ol>
+        </article>
+
+        <article id="receita-torrada" class="recipe-detail-view" tabindex="-1">
+          <a class="btn btn-secondary detail-back" href="receitas.html">Voltar para lista</a>
+          <h2>Torrada de pão amanhecido com pasta verde</h2>
+          <p>Lanche rápido com pão e folhas sobrando.</p>
+          <h3>Ingredientes</h3>
+          <ul>
+            <li>Pão amanhecido</li>
+            <li>Talos e folhas (salsinha, etc.)</li>
+            <li>Azeite e limão</li>
+          </ul>
+          <h3>Modo de preparo</h3>
+          <ol>
+            <li>Fatie e asse o pão amanhecido.</li>
+            <li>Bata talos, salsinha, azeite e limão.</li>
+            <li>Cubra as torradas e finalize com sementes.</li>
+          </ol>
+        </article>
+
+        <article id="receita-refogado" class="recipe-detail-view" tabindex="-1">
+          <a class="btn btn-secondary detail-back" href="receitas.html">Voltar para lista</a>
+          <h2>Refogado de sobras da geladeira</h2>
+          <p>Receita coringa para final de semana.</p>
+          <h3>Ingredientes</h3>
+          <ul>
+            <li>Sobras de legumes</li>
+            <li>Arroz cozido (opcional)</li>
+            <li>Alho, cebola, ervas</li>
+          </ul>
+          <h3>Modo de preparo</h3>
+          <ol>
+            <li>Separe sobras de legumes e arroz.</li>
+            <li>Refogue alho/cebola e adicione os ingredientes.</li>
+            <li>Finalize com ervas e sirva quente.</li>
+          </ol>
+        </article>
+
+        <article id="receita-sopa" class="recipe-detail-view" tabindex="-1">
+          <a class="btn btn-secondary detail-back" href="receitas.html">Voltar para lista</a>
+          <h2>Sopa de pão com tomate maduro</h2>
+          <p>Sopa encorpada para aproveitar pão e tomate maduros.</p>
+          <h3>Ingredientes</h3>
+          <ul>
+            <li>Pão amanhecido</li>
+            <li>Tomate maduro</li>
+            <li>Sobras de legumes ou caldo</li>
+          </ul>
+          <h3>Modo de preparo</h3>
+          <ol>
+            <li>Refogue alho e tomate.</li>
+            <li>Adicione caldo e cubos de pão.</li>
+            <li>Cozinhe até engrossar e finalize com ervas.</li>
+          </ol>
+        </article>
+
+        <article id="receita-panqueca" class="recipe-detail-view" tabindex="-1">
+          <a class="btn btn-secondary detail-back" href="receitas.html">Voltar para lista</a>
+          <h2>Panqueca de casca de banana</h2>
+          <p>Panqueca doce para café da manhã sem desperdício.</p>
+          <h3>Ingredientes</h3>
+          <ul>
+            <li>Casca de banana higienizada</li>
+            <li>Banana</li>
+            <li>Aveia</li>
+          </ul>
+          <h3>Modo de preparo</h3>
+          <ol>
+            <li>Bata casca higienizada com banana e aveia.</li>
+            <li>Aqueça frigideira e despeje porções.</li>
+            <li>Doure dos dois lados e sirva.</li>
+          </ol>
+        </article>
+
+        <article id="receita-arroz" class="recipe-detail-view" tabindex="-1">
+          <a class="btn btn-secondary detail-back" href="receitas.html">Voltar para lista</a>
+          <h2>Arroz de forno com legumes</h2>
+          <p>Reaproveite arroz pronto em um prato completo.</p>
+          <h3>Ingredientes</h3>
+          <ul>
+            <li>Arroz cozido</li>
+            <li>Legumes</li>
+            <li>Queijo e molho a gosto</li>
+          </ul>
+          <h3>Modo de preparo</h3>
+          <ol>
+            <li>Misture arroz cozido, legumes e molho.</li>
+            <li>Transfira para refratário e cubra com queijo.</li>
+            <li>Asse até gratinar.</li>
+          </ol>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <section class="footer-block">
+          <h3 class="footer-title">Navegação</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Início</a></li>
+            <li><a href="dados.html">Dados</a></li>
+            <li><a href="receitas.html">Receitas</a></li>
+            <li><a href="dicas.html">Dicas</a></li>
+            <li><a href="iniciativas.html">Iniciativas</a></li>
+            <li><a href="contato.html#mensagem">Contato</a></li>
+          </ul>
+          <p class="footer-inline-about"><a class="footer-about-link" href="contato.html">Sobre nós</a></p>
+        </section>
+        <section class="footer-block footer-contact">
+          <h3 class="footer-title">Contato</h3>
+          <a href="mailto:contato@greenpantry.com">contato@greenpantry.com</a>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram" class="social-icon">IG</a>
+            <a href="#" aria-label="X Twitter" class="social-icon">X</a>
+          </div>
+        </section>
+      </div>
+      <div class="footer-bottom">© 2026 Green Pantry</div>
+    </footer>
+  </body>
+</html>
