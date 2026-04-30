@@ -6,53 +6,48 @@
     <title>Green Pantry | Contato</title>
     <link rel="icon" href="favico-green-pantry.png" />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
   </head>
-  <body>
-    <header class="navbar">
-      <div class="navbar-container">
-        <a href="index.html" class="logo-link" aria-label="Ir para início">
-          <img src="img/logo_green_pantry.png" alt="Logo Green Pantry" class="logo" />
-        </a>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
-          <span></span><span></span><span></span>
-        </button>
-
-        <nav id="mainNav" class="nav" aria-label="Navegação principal">
-          <ul class="nav-links">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="receita.html">Receita</a></li>
-            <li><a href="sobre.html">Sobre</a></li>
-            <li><a class="active" href="contato.html">Contato</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+  <body data-page="contato">
+    <div id="header-slot"></div>
 
     <main class="page">
-      <section>
-        <h1>Contato</h1>
-        <p>Fale com a equipe Green Pantry.</p>
+      <section class="section-block section-surface">
+        <h2>Sobre nós</h2>
+        <p>
+          O Green Pantry ajuda famílias e comunidades a reduzir desperdício com informação prática,
+          receitas de reaproveitamento e ações sustentáveis para o dia a dia.
+        </p>
+        <div class="cards about-cards">
+          <article class="card"><h3>Educação alimentar</h3><p>Conteúdo simples para melhorar hábitos e reduzir perdas.</p></article>
+          <article class="card"><h3>Tecnologia acessível</h3><p>Recomendações inteligentes com foco no que você já tem em casa.</p></article>
+          <article class="card"><h3>Impacto coletivo</h3><p>Conectamos pessoas e iniciativas que combatem o desperdício.</p></article>
+        </div>
+      </section>
 
-        <form id="contactForm" class="form" novalidate>
-          <label for="nome">Nome</label>
-          <input id="nome" name="nome" type="text" required />
+      <section class="section-block section-surface contact-section">
+        <div class="contact-centered">
+          <h1>Contato</h1>
+          <p class="contact-lead">
+            Fale com a equipe Green Pantry de forma simples e direta. Dúvidas, sugestões ou parcerias: preencha os campos abaixo e responderemos o quanto antes.
+          </p>
 
-          <label for="email">E-mail</label>
-          <input id="email" name="email" type="email" required />
+          <form id="contactForm" class="form form--contact" novalidate>
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" required />
 
-          <label for="mensagem">Mensagem</label>
-          <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" required />
 
-          <button type="submit" class="btn">Enviar</button>
-          <p id="formFeedback" class="feedback" aria-live="polite"></p>
-        </form>
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+
+            <button type="submit" class="btn">Enviar</button>
+            <p id="formFeedback" class="feedback feedback--contact" aria-live="polite"></p>
+          </form>
+        </div>
       </section>
     </main>
-
-    <script src="js/menu.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/form.js"></script>
+    <div id="footer-slot"></div>
+    <script src="js/script.js"></script>
   </body>
 </html>

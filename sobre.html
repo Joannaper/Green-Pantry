@@ -3,44 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Green Pantry | Sobre</title>
+    <title>Green Pantry | Sobre o Projeto</title>
     <link rel="icon" href="favico-green-pantry.png" />
     <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
   </head>
-  <body>
-    <header class="navbar">
-      <div class="navbar-container">
-        <a href="index.html" class="logo-link" aria-label="Ir para início">
-          <img src="img/logo_green_pantry.png" alt="Logo Green Pantry" class="logo" />
-        </a>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
-          <span></span><span></span><span></span>
-        </button>
-
-        <nav id="mainNav" class="nav" aria-label="Navegação principal">
-          <ul class="nav-links">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="receita.html">Receita</a></li>
-            <li><a class="active" href="sobre.html">Sobre</a></li>
-            <li><a href="contato.html">Contato</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
+  <body data-page="contato">
+    <div id="header-slot"></div>
 
     <main class="page">
-      <section>
-        <h1>Sobre</h1>
+      <section class="section-surface">
+        <h1>Sobre o Green Pantry</h1>
         <p>
           O Green Pantry nasceu para ajudar pessoas a organizar alimentos,
           reduzir desperdício e cozinhar melhor no dia a dia.
         </p>
+        <p>
+          O foco do projeto é consumo consciente com base em reaproveitamento de
+          ingredientes, melhor armazenamento e planejamento alimentar inteligente.
+        </p>
       </section>
     </main>
-
-    <script src="js/menu.js"></script>
-    <script src="js/main.js"></script>
+    <div id="footer-slot"></div>
+    <script src="js/script.js"></script>
   </body>
 </html>

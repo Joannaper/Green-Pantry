@@ -1,9 +1,3 @@
-@media (max-width: 900px) {
-  .cards {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
 @media (max-width: 768px) {
   .menu-toggle {
     display: block;
@@ -14,7 +8,7 @@
     top: 76px;
     left: 0;
     width: 100%;
-    background: #264653;
+    background: #1b5e6e;
     display: none;
     padding: 10px 20px 16px;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
@@ -33,11 +27,72 @@
     padding-top: 100px;
   }
 
+  .section-surface,
+  .impact-strip,
+  .final-cta {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
   .cards {
     grid-template-columns: 1fr;
   }
 
+  .search-row {
+    flex-direction: column;
+  }
+
   h1 {
-    font-size: 1.6rem;
+    font-size: 1.85rem;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+}
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cards-5,
+  .impact-strip,
+  .hero-home,
+  .planner-preview,
+  .content-layout,
+  .article-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-grid,
+  .tips-grid,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 1400px) {
+  .navbar-container,
+  .page,
+  .footer-main {
+    max-width: 1320px;
+  }
+}
+@media (max-width: 1024px) {
+  .cards,
+  .tips-grid,
+  .recipe-cards,
+  .hero-home,
+  .cards-4,
+  .cards-features {
+    grid-template-columns: 1fr;
+  }
+  .footer-main {
+    grid-template-columns: 1fr;
+    max-width: var(--container);
   }
 }
