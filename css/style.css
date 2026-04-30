@@ -712,15 +712,13 @@ body:has(.dicas-detalhe:target) .dicas-list-view {
 }
 #rcat-todas:checked ~ .category-buttons label[for="rcat-todas"],
 #rcat-salgadas:checked ~ .category-buttons label[for="rcat-salgadas"],
-#rcat-sopas:checked ~ .category-buttons label[for="rcat-sopas"],
-#rcat-lanches:checked ~ .category-buttons label[for="rcat-lanches"] {
+#rcat-doces:checked ~ .category-buttons label[for="rcat-doces"] {
   background: var(--laranja-queimada);
   color: #fff;
   border-color: var(--laranja-queimada);
 }
 #rcat-salgadas:checked ~ .recipe-cards .recipe-card-preview:not([data-cat="salgadas"]),
-#rcat-sopas:checked ~ .recipe-cards .recipe-card-preview:not([data-cat="sopas"]),
-#rcat-lanches:checked ~ .recipe-cards .recipe-card-preview:not([data-cat="lanches"]) {
+#rcat-doces:checked ~ .recipe-cards .recipe-card-preview:not([data-cat="doces"]) {
   display: none;
 }
 .recipe-detail-view {
@@ -749,7 +747,6 @@ body:has(.dicas-detalhe:target) .dicas-list-view {
   margin: 8px 0 12px 20px;
 }
 body:has(.recipe-detail-view:target) .recipe-cards,
-body:has(.recipe-detail-view:target) .recipes-keywords,
 body:has(.recipe-detail-view:target) .category-buttons,
 body:has(.recipe-detail-view:target) .recipes-hero {
   display: none;
@@ -767,42 +764,6 @@ body:has(.recipe-detail-view:target) .recipes-hero {
   margin-top: auto;
   align-self: flex-start;
   text-align: center;
-}
-
-.recipes-keywords {
-  margin: 14px 0 8px;
-  padding: 14px 16px;
-  background: rgba(74, 155, 142, 0.1);
-  border: 1px solid rgba(74, 155, 142, 0.25);
-  border-radius: 14px;
-}
-.recipes-keywords h3 {
-  font-size: 1rem;
-  margin: 0 0 10px;
-  color: var(--azul-petroleo);
-}
-.keyword-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: flex-start;
-}
-.keyword-pills a {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: #fff;
-  border: 1px solid var(--border);
-  color: var(--azul-petroleo);
-  font-weight: 600;
-  font-size: 0.9rem;
-  text-decoration: none;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-.keyword-pills a:hover {
-  background: var(--laranja-queimada);
-  color: #fff;
-  border-color: var(--laranja-queimada);
 }
 
 /* Dicas: painéis por âncora */
