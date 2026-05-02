@@ -8,7 +8,7 @@
     top: 76px;
     left: 0;
     width: 100%;
-    background: #1b5e6e;
+    background: var(--azul-petroleo);
     display: none;
     padding: 10px 20px 16px;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
@@ -24,7 +24,7 @@
   }
 
   .nav-links a {
-    color: #f8f9f7;
+    color: var(--branco-gelo);
   }
 
   .nav-links a:hover,
@@ -71,25 +71,15 @@
   .hero-home,
   .planner-preview,
   .content-layout,
-  .article-grid {
-    grid-template-columns: 1fr;
-  }
-
+  .article-grid,
   .chart-grid,
   .tips-grid,
-  .grid-2 {
+  .grid-2{
     grid-template-columns: 1fr;
   }
 
   .footer-main {
     grid-template-columns: 1fr;
-  }
-}
-@media (min-width: 1400px) {
-  .navbar-container,
-  .page,
-  .footer-main {
-    max-width: 1320px;
   }
 }
 @media (max-width: 1024px) {
@@ -106,3 +96,13 @@
     max-width: var(--container);
   }
 }
+
+@media (min-width: 1400px) {
+  .container
+  {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+}
+

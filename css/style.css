@@ -8,11 +8,19 @@
   --shadow: 0 10px 24px rgba(16, 24, 40, 0.08);
   --container: 1200px;
 }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
 body {
   font-family: "DM Sans", Arial, sans-serif;
   color: var(--texto);
@@ -180,19 +188,13 @@ h2 {
   border: 1px solid var(--border);
   border-left: 5px solid var(--verde-menta);
   border-radius: 16px;
-  padding: 18px;
+  padding: 10px;
   box-shadow: var(--shadow);
 }
 .feature-card {
   text-decoration: none;
   color: inherit;
 }
-.search-row {
-  display: flex;
-  gap: 10px;
-  margin: 16px 0;
-}
-.search-row input,
 .form input,
 .form textarea {
   flex: 1;
@@ -287,25 +289,6 @@ h2 {
 .recipe-cards {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.recipe-card img,
-.initiative-card img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 10px;
-}
-.recipe-card {
-  cursor: pointer;
-}
-.selected-recipe {
-  margin-top: 18px;
-  border-left-width: 6px;
-}
-#selectedRecipeIngredients,
-#selectedRecipeSteps {
-  margin: 8px 0 12px 20px;
-}
 .storage-intro--center {
   text-align: center;
   max-width: 40rem;
@@ -330,12 +313,6 @@ h2 {
 body:has(.dicas-detalhe:target) .dicas-list-view {
   display: none;
 }
-.dicas-detail-view {
-  margin-top: 0;
-}
-.dicas-detail-surface {
-  margin-top: 0;
-}
 .dicas-back-btn {
   margin-bottom: 18px;
 }
@@ -351,16 +328,6 @@ body:has(.dicas-detalhe:target) .dicas-list-view {
   line-height: 1.65;
   color: #3d4f56;
   font-size: 1.02rem;
-}
-.dicas-detail-surface .storage-category-pane {
-  margin-top: 0;
-  box-shadow: none;
-  border: 0;
-  padding: 0;
-  background: transparent;
-}
-.dicas-detail-surface .storage-category-pane .storage-detail {
-  margin-top: 14px;
 }
 .storage-panel {
   background: #fff;
@@ -381,27 +348,6 @@ body:has(.dicas-detalhe:target) .dicas-list-view {
 }
 .storage-panel > .storage-category-lead {
   margin-bottom: 14px;
-}
-.storage-anchor {
-  scroll-margin-top: 104px;
-}
-.storage-back-wrap {
-  margin: 0 0 8px;
-  text-align: center;
-}
-.storage-back-link {
-  display: inline-block;
-  font-weight: 700;
-  color: var(--azul-petroleo);
-  text-decoration: none;
-  padding: 8px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: #fff;
-}
-.storage-back-link:hover {
-  color: var(--verde-menta);
-  border-color: rgba(74, 155, 142, 0.45);
 }
 .storage-intro {
   margin: 0 0 14px;
@@ -465,7 +411,7 @@ body:has(.dicas-detalhe:target) .dicas-list-view {
   margin-bottom: 10px;
 }
 .tip-card--link,
-.tip-card--pick {
+.tip-card--link {
   display: block;
   text-align: left;
   text-decoration: none;
@@ -474,19 +420,13 @@ body:has(.dicas-detalhe:target) .dicas-list-view {
   box-sizing: border-box;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.tip-card--pick {
-  -webkit-appearance: none;
-  appearance: none;
-  cursor: pointer;
-  font: inherit;
-}
 .tip-card--link:hover,
-.tip-card--pick:hover {
+.tip-card--link:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(38, 70, 83, 0.12);
 }
 .tip-card--link:focus-visible,
-.tip-card--pick:focus-visible {
+.tip-card--link:focus-visible {
   outline: 3px solid var(--laranja-queimada);
   outline-offset: 2px;
 }
@@ -520,7 +460,6 @@ body:has(.dicas-detalhe:target) .dicas-list-view {
   margin: 0 auto 12px;
   flex-shrink: 0;
 }
-.auth-hidden,
 .hidden {
   display: none;
 }
@@ -568,14 +507,6 @@ body:has(.dicas-detalhe:target) .dicas-list-view {
 .form--contact .btn {
   justify-self: center;
   margin-top: 4px;
-}
-.feedback {
-  min-height: 22px;
-  margin-top: 8px;
-  font-weight: 600;
-}
-.feedback--contact {
-  text-align: center;
 }
 .site-footer {
   margin-top: auto;
