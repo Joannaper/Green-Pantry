@@ -13,7 +13,7 @@
   </head>
   <body>
     <header class="navbar">
-      <div class="navbar-container">
+      <div class="navbar-container container">
         <input type="checkbox" id="nav-menu-state" class="nav-menu-checkbox" />
         <a href="index.html" class="logo-link" aria-label="Ir para início">
           <img src="img/logo_green_pantry.png" alt="Logo Green Pantry" class="logo" />
@@ -34,7 +34,7 @@
       </div>
     </header>
 
-    <main class="page">
+    <main class="page container">
       <section class="recipes-hero hero-banner">
         <h1>Receitas que Transformam</h1>
         <p>Cascas, talos e sobras ganham novas combinações com o que você já tem na cozinha.</p>
@@ -51,46 +51,46 @@
           <label for="rcat-doces" class="category-btn">Doces</label>
         </div>
 
-        <div id="lista-receitas" class="cards recipe-cards">
-          <article class="card recipe-card-preview" data-cat="salgadas">
+        <div id="lista-receitas" class="cards grid grid-2 recipe-cards">
+          <article class="card animate-fade-up recipe-card-preview" data-cat="salgadas">
             <h3>Bolinho de arroz com talos</h3>
             <p>Aproveita arroz e legumes já cozidos.</p>
-            <a class="btn" href="#receita-bolinho">Ver passo a passo</a>
+            <a class="btn btn--primary" href="#receita-bolinho">Ver passo a passo</a>
           </article>
-          <article class="card recipe-card-preview" data-cat="salgadas">
+          <article class="card animate-fade-up recipe-card-preview" data-cat="salgadas">
             <h3>Creme de cascas de abóbora</h3>
             <p>Creme leve feito com cascas e temperos simples.</p>
-            <a class="btn" href="#receita-creme">Ver passo a passo</a>
+            <a class="btn btn--primary" href="#receita-creme">Ver passo a passo</a>
           </article>
-          <article class="card recipe-card-preview" data-cat="salgadas">
+          <article class="card animate-fade-up recipe-card-preview" data-cat="salgadas">
             <h3>Torrada de pão amanhecido com pasta verde</h3>
             <p>Lanche rápido com pão e folhas sobrando.</p>
-            <a class="btn" href="#receita-torrada">Ver passo a passo</a>
+            <a class="btn btn--primary" href="#receita-torrada">Ver passo a passo</a>
           </article>
-          <article class="card recipe-card-preview" data-cat="salgadas">
+          <article class="card animate-fade-up recipe-card-preview" data-cat="salgadas">
             <h3>Refogado de sobras da geladeira</h3>
             <p>Receita coringa para final de semana.</p>
-            <a class="btn" href="#receita-refogado">Ver passo a passo</a>
+            <a class="btn btn--primary" href="#receita-refogado">Ver passo a passo</a>
           </article>
-          <article class="card recipe-card-preview" data-cat="salgadas">
+          <article class="card animate-fade-up recipe-card-preview" data-cat="salgadas">
             <h3>Sopa de pão com tomate maduro</h3>
             <p>Sopa encorpada para aproveitar pão e tomate maduros.</p>
-            <a class="btn" href="#receita-sopa">Ver passo a passo</a>
+            <a class="btn btn--primary" href="#receita-sopa">Ver passo a passo</a>
           </article>
-          <article class="card recipe-card-preview" data-cat="doces">
+          <article class="card animate-fade-up recipe-card-preview" data-cat="doces">
             <h3>Panqueca de casca de banana</h3>
             <p>Panqueca doce para café da manhã sem desperdício.</p>
-            <a class="btn" href="#receita-panqueca">Ver passo a passo</a>
+            <a class="btn btn--primary" href="#receita-panqueca">Ver passo a passo</a>
           </article>
-          <article class="card recipe-card-preview" data-cat="salgadas">
+          <article class="card animate-fade-up recipe-card-preview" data-cat="salgadas">
             <h3>Arroz de forno com legumes</h3>
             <p>Reaproveite arroz pronto em um prato completo.</p>
-            <a class="btn" href="#receita-arroz">Ver passo a passo</a>
+            <a class="btn btn--primary" href="#receita-arroz">Ver passo a passo</a>
           </article>
         </div>
 
         <article id="receita-bolinho" class="recipe-detail-view" tabindex="-1">
-          <a class="btn btn-secondary detail-back" href="receitas.html">Voltar para lista</a>
+          <a class="btn btn--secondary detail-back" href="receitas.html">Voltar para lista</a>
           <h2>Bolinho de arroz com talos</h2>
           <p>Aproveita arroz e legumes já cozidos.</p>
           <h3>Ingredientes</h3>
@@ -109,7 +109,7 @@
         </article>
 
         <article id="receita-creme" class="recipe-detail-view" tabindex="-1">
-          <a class="btn btn-secondary detail-back" href="receitas.html">Voltar para lista</a>
+          <a class="btn btn--secondary detail-back" href="receitas.html">Voltar para lista</a>
           <h2>Creme de cascas de abóbora</h2>
           <p>Creme leve feito com cascas e temperos simples.</p>
           <h3>Ingredientes</h3>
@@ -128,7 +128,7 @@
         </article>
 
         <article id="receita-torrada" class="recipe-detail-view" tabindex="-1">
-          <a class="btn btn-secondary detail-back" href="receitas.html">Voltar para lista</a>
+          <a class="btn btn--secondary detail-back" href="receitas.html">Voltar para lista</a>
           <h2>Torrada de pão amanhecido com pasta verde</h2>
           <p>Lanche rápido com pão e folhas sobrando.</p>
           <h3>Ingredientes</h3>
@@ -146,7 +146,7 @@
         </article>
 
         <article id="receita-refogado" class="recipe-detail-view" tabindex="-1">
-          <a class="btn btn-secondary detail-back" href="receitas.html">Voltar para lista</a>
+          <a class="btn btn--secondary detail-back" href="receitas.html">Voltar para lista</a>
           <h2>Refogado de sobras da geladeira</h2>
           <p>Receita coringa para final de semana.</p>
           <h3>Ingredientes</h3>
@@ -164,7 +164,7 @@
         </article>
 
         <article id="receita-sopa" class="recipe-detail-view" tabindex="-1">
-          <a class="btn btn-secondary detail-back" href="receitas.html">Voltar para lista</a>
+          <a class="btn btn--secondary detail-back" href="receitas.html">Voltar para lista</a>
           <h2>Sopa de pão com tomate maduro</h2>
           <p>Sopa encorpada para aproveitar pão e tomate maduros.</p>
           <h3>Ingredientes</h3>
@@ -182,7 +182,7 @@
         </article>
 
         <article id="receita-panqueca" class="recipe-detail-view" tabindex="-1">
-          <a class="btn btn-secondary detail-back" href="receitas.html">Voltar para lista</a>
+          <a class="btn btn--secondary detail-back" href="receitas.html">Voltar para lista</a>
           <h2>Panqueca de casca de banana</h2>
           <p>Panqueca doce para café da manhã sem desperdício.</p>
           <h3>Ingredientes</h3>
@@ -200,7 +200,7 @@
         </article>
 
         <article id="receita-arroz" class="recipe-detail-view" tabindex="-1">
-          <a class="btn btn-secondary detail-back" href="receitas.html">Voltar para lista</a>
+          <a class="btn btn--secondary detail-back" href="receitas.html">Voltar para lista</a>
           <h2>Arroz de forno com legumes</h2>
           <p>Reaproveite arroz pronto em um prato completo.</p>
           <h3>Ingredientes</h3>
@@ -220,22 +220,22 @@
     </main>
 
     <footer class="site-footer">
-      <div class="footer-main">
+      <div class="footer-main container">
         <section class="footer-block">
           <h3 class="footer-title">Navegação</h3>
           <ul class="footer-links">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="dados.html">Dados</a></li>
-            <li><a href="receitas.html">Receitas</a></li>
-            <li><a href="dicas.html">Dicas</a></li>
-            <li><a href="iniciativas.html">Iniciativas</a></li>
-            <li><a href="contato.html#mensagem">Contato</a></li>
+            <li><a class="footer-link" href="index.html">Início</a></li>
+            <li><a class="footer-link" href="dados.html">Dados</a></li>
+            <li><a class="footer-link" href="receitas.html">Receitas</a></li>
+            <li><a class="footer-link" href="dicas.html">Dicas</a></li>
+            <li><a class="footer-link" href="iniciativas.html">Iniciativas</a></li>
+            <li><a class="footer-link" href="contato.html#mensagem">Contato</a></li>
           </ul>
           <p class="footer-inline-about"><a class="footer-about-link" href="contato.html">Sobre nós</a></p>
         </section>
         <section class="footer-block footer-contact">
           <h3 class="footer-title">Contato</h3>
-          <a href="mailto:contato@greenpantry.com">contato@greenpantry.com</a>
+          <a class="footer-link" href="mailto:contato@greenpantry.com">contato@greenpantry.com</a>
           <div class="social-links">
             <a href="#" aria-label="Instagram" class="social-icon">IG</a>
             <a href="#" aria-label="X Twitter" class="social-icon">X</a>

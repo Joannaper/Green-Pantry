@@ -13,7 +13,7 @@
   </head>
   <body>
     <header class="navbar">
-      <div class="navbar-container">
+      <div class="navbar-container container">
         <input type="checkbox" id="nav-menu-state" class="nav-menu-checkbox" />
         <a href="index.html" class="logo-link" aria-label="Ir para início">
           <img src="img/logo_green_pantry.png" alt="Logo Green Pantry" class="logo" />
@@ -34,7 +34,7 @@
       </div>
     </header>
 
-    <main class="page" id="dicasPage">
+    <main class="page container" id="dicasPage">
       <div class="dicas-list-view">
         <section class="hero-banner storage-hero">
           <h1>Dicas de Armazenamento</h1>
@@ -49,28 +49,28 @@
               legumes, pães, tomates ou carnes e proteínas. Use o botão Voltar para retornar a esta lista.
             </p>
           </div>
-          <div class="tips-grid tips-grid--wide">
-            <a class="card tip-card tip-card--link" href="#folhas">
+          <div class="tips-grid tips-grid--wide grid grid-auto">
+            <a class="card animate-fade-up tip-card tip-card--link" href="#folhas">
               <img src="img/folhas-verdes.png" alt="" aria-hidden="true" />
               <h3>Folhas verdes</h3>
               <p>Lave, seque bem e use pote com papel para evitar murcha.</p>
             </a>
-            <a class="card tip-card tip-card--link" href="#legumes">
+            <a class="card animate-fade-up tip-card tip-card--link" href="#legumes">
               <img src="img/legumes.png" alt="" aria-hidden="true" />
               <h3>Legumes</h3>
               <p>Gaveta ventilada, pouca umidade e separação por tipo.</p>
             </a>
-            <a class="card tip-card tip-card--link" href="#paes">
+            <a class="card animate-fade-up tip-card tip-card--link" href="#paes">
               <img src="img/paes.png" alt="" aria-hidden="true" />
               <h3>Pães</h3>
               <p>Congele em fatias; descongele só o que for consumir.</p>
             </a>
-            <a class="card tip-card tip-card--link" href="#tomates">
+            <a class="card animate-fade-up tip-card tip-card--link" href="#tomates">
               <img src="img/tomate.png" alt="" aria-hidden="true" />
               <h3>Tomates</h3>
               <p>Na bancada até madurar; depois geladeira por poucos dias.</p>
             </a>
-            <a class="card tip-card tip-card--link" href="#carne">
+            <a class="card animate-fade-up tip-card tip-card--link" href="#carne">
               <img src="img/carnes.png" alt="" aria-hidden="true" />
               <h3>Carne e proteínas</h3>
               <p>Frio contínuo, porções etiquetadas e descongelamento seguro.</p>
@@ -80,7 +80,7 @@
       </div>
 
       <section id="folhas" class="section-block section-surface dicas-detalhe" tabindex="-1">
-        <a class="btn btn-secondary dicas-back-btn" href="dicas.html">Voltar</a>
+        <a class="btn btn--secondary dicas-back-btn" href="dicas.html">Voltar</a>
         <h1 class="dicas-detail-title">Como armazenar Folhas verdes</h1>
         <p class="dicas-detail-lead">Lave, seque bem e use recipientes que reduzam umidade para as folhas durarem mais.</p>
         <div class="storage-panel storage-category-pane">
@@ -111,7 +111,7 @@
       </section>
 
       <section id="legumes" class="section-block section-surface dicas-detalhe" tabindex="-1">
-        <a class="btn btn-secondary dicas-back-btn" href="dicas.html">Voltar</a>
+        <a class="btn btn--secondary dicas-back-btn" href="dicas.html">Voltar</a>
         <h1 class="dicas-detail-title">Como armazenar Legumes</h1>
         <p class="dicas-detail-lead">Gaveta ventilada, pouca umidade e separação por tipo ajudam a manter textura e sabor.</p>
         <div class="storage-panel storage-category-pane">
@@ -148,7 +148,7 @@
       </section>
 
       <section id="paes" class="section-block section-surface dicas-detalhe" tabindex="-1">
-        <a class="btn btn-secondary dicas-back-btn" href="dicas.html">Voltar</a>
+        <a class="btn btn--secondary dicas-back-btn" href="dicas.html">Voltar</a>
         <h1 class="dicas-detail-title">Como armazenar Pães</h1>
         <p class="dicas-detail-lead">Congelar em porções no dia da compra evita ressecamento e perda na bancada.</p>
         <div class="storage-panel storage-category-pane">
@@ -179,7 +179,7 @@
       </section>
 
       <section id="tomates" class="section-block section-surface dicas-detalhe" tabindex="-1">
-        <a class="btn btn-secondary dicas-back-btn" href="dicas.html">Voltar</a>
+        <a class="btn btn--secondary dicas-back-btn" href="dicas.html">Voltar</a>
         <h1 class="dicas-detail-title">Como armazenar Tomates</h1>
         <p class="dicas-detail-lead">Respeite o amadurecimento na bancada antes de levar à geladeira, quando for o caso.</p>
         <div class="storage-panel storage-category-pane">
@@ -210,7 +210,7 @@
       </section>
 
       <section id="carne" class="section-block section-surface dicas-detalhe" tabindex="-1">
-        <a class="btn btn-secondary dicas-back-btn" href="dicas.html">Voltar</a>
+        <a class="btn btn--secondary dicas-back-btn" href="dicas.html">Voltar</a>
         <h1 class="dicas-detail-title">Como armazenar Carne e proteínas</h1>
         <p class="dicas-detail-lead">Mantenha a cadeia do frio, porções etiquetadas e descongelamento seguro.</p>
         <div class="storage-panel storage-category-pane">
@@ -248,22 +248,22 @@
     </main>
 
     <footer class="site-footer">
-      <div class="footer-main">
+      <div class="footer-main container">
         <section class="footer-block">
           <h3 class="footer-title">Navegação</h3>
           <ul class="footer-links">
-            <li><a href="index.html">Início</a></li>
-            <li><a href="dados.html">Dados</a></li>
-            <li><a href="receitas.html">Receitas</a></li>
-            <li><a href="dicas.html">Dicas</a></li>
-            <li><a href="iniciativas.html">Iniciativas</a></li>
-            <li><a href="contato.html#mensagem">Contato</a></li>
+            <li><a class="footer-link" href="index.html">Início</a></li>
+            <li><a class="footer-link" href="dados.html">Dados</a></li>
+            <li><a class="footer-link" href="receitas.html">Receitas</a></li>
+            <li><a class="footer-link" href="dicas.html">Dicas</a></li>
+            <li><a class="footer-link" href="iniciativas.html">Iniciativas</a></li>
+            <li><a class="footer-link" href="contato.html#mensagem">Contato</a></li>
           </ul>
           <p class="footer-inline-about"><a class="footer-about-link" href="contato.html">Sobre nós</a></p>
         </section>
         <section class="footer-block footer-contact">
           <h3 class="footer-title">Contato</h3>
-          <a href="mailto:contato@greenpantry.com">contato@greenpantry.com</a>
+          <a class="footer-link" href="mailto:contato@greenpantry.com">contato@greenpantry.com</a>
           <div class="social-links">
             <a href="#" aria-label="Instagram" class="social-icon">IG</a>
             <a href="#" aria-label="X Twitter" class="social-icon">X</a>

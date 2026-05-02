@@ -38,18 +38,16 @@
   }
 
   .section-surface,
-  .impact-strip,
   .final-cta {
     padding: 16px;
     border-radius: 14px;
   }
 
-  .cards {
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .grid-auto {
     grid-template-columns: 1fr;
-  }
-
-  .search-row {
-    flex-direction: column;
   }
 
   h1 {
@@ -62,20 +60,14 @@
   }
 }
 @media (max-width: 900px) {
-  .cards {
-    grid-template-columns: 1fr 1fr;
+  .hero-home,
+  .grid-2 {
+    grid-template-columns: 1fr;
   }
 
-  .cards-5,
-  .impact-strip,
-  .hero-home,
-  .planner-preview,
-  .content-layout,
-  .article-grid,
-  .chart-grid,
-  .tips-grid,
-  .grid-2{
-    grid-template-columns: 1fr;
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr 1fr;
   }
 
   .footer-main {
@@ -83,12 +75,11 @@
   }
 }
 @media (max-width: 1024px) {
-  .cards,
-  .tips-grid,
-  .recipe-cards,
-  .hero-home,
-  .cards-4,
-  .cards-features {
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .grid-auto,
+  .hero-home {
     grid-template-columns: 1fr;
   }
   .footer-main {
@@ -98,11 +89,8 @@
 }
 
 @media (min-width: 1400px) {
-  .container
-  {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 0 20px;
+  :root {
+    --container: 1320px;
   }
 }
 
