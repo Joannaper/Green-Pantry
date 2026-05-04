@@ -137,6 +137,17 @@ h2 {
   grid-template-columns: 1.1fr 1fr;
   align-items: center;
 }
+
+.hero-content h1 .linha1{
+  color: var(--azul-petroleo);
+} 
+
+.hero-content h1 .linha2{
+  color: var(--laranja-queimada);
+}
+.hero-content h1 .linha3{
+  color: var(--verde-menta);
+}
 .hero-media img {
   width: 100%;
   min-height: 330px;
