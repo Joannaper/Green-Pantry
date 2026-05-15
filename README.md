@@ -55,13 +55,14 @@ Durante o desenvolvimento do projeto, pratiquei:
 
 ## 🔗 Acesse o projeto
 
-Deploy: LINK_DO_SEU_SITE
+Deploy: https://green-pantry.vercel.app/
 
 ---
 
 ## 📷 Preview
 
-(coloque prints do projeto aqui depois)
+<img width="582" height="930" alt="image" src="https://github.com/user-attachments/assets/37d48b27-1f3e-4460-ad63-e4c452df8bc3" />
+
 
 ---
 
